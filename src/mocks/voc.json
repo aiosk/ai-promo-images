@@ -1,0 +1,295 @@
+[
+  {
+    "id": "c1",
+    "productId": "p1",
+    "source": "detail",
+    "rating": 5,
+    "text": "熬夜党救星！连续加班一周脸蜡黄，晚上厚涂第二天皮肤透亮回来了，赶高铁前的急救必备。",
+    "date": "2026-03-15"
+  },
+  {
+    "id": "c2",
+    "productId": "p1",
+    "source": "detail",
+    "rating": 5,
+    "text": "30+轻熟肌用了两瓶，眼角细纹真的淡了，搭配早C晚A效果更好，质地不黏腻夏天也能用。",
+    "date": "2026-03-22"
+  },
+  {
+    "id": "c3",
+    "productId": "p1",
+    "source": "detail",
+    "rating": 4,
+    "text": "回购第三瓶。约会前一天敷面膜后涂一次，第二天毛孔细到可以裸妆出门。就是价格小贵。",
+    "date": "2026-04-02"
+  },
+  {
+    "id": "c4",
+    "productId": "p1",
+    "source": "qna",
+    "rating": null,
+    "text": "孕期能用吗？看成分有视黄醇衍生物有点担心。",
+    "date": "2026-02-28"
+  },
+  {
+    "id": "c5",
+    "productId": "p1",
+    "source": "live",
+    "rating": 5,
+    "text": "刚抢到直播间的限定礼盒，送小棕瓶眼霜+夜间修护面膜，比官网划算太多了，情人节给老婆送这个准没错。",
+    "date": "2026-02-12"
+  },
+  {
+    "id": "c6",
+    "productId": "p1",
+    "source": "xhs",
+    "rating": null,
+    "text": "早八打工人晨间急救流程分享 ✨ 洁面→爽肤水→小棕瓶3滴→面霜→防晒，全程5分钟，工位上同事都问我是不是补觉了。",
+    "date": "2026-03-08"
+  },
+
+  {
+    "id": "c7",
+    "productId": "p2",
+    "source": "detail",
+    "rating": 5,
+    "text": "通勤神器，每天地铁来回1.5小时脚一点不累，气垫缓震是真的舒服，比上一代270V2明显升级。",
+    "date": "2026-03-18"
+  },
+  {
+    "id": "c8",
+    "productId": "p2",
+    "source": "detail",
+    "rating": 4,
+    "text": "夏天稍微闷脚，跑步出汗后袜子湿透。但日常通勤穿搭百搭，配西装裤运动裤都好看。",
+    "date": "2026-04-10"
+  },
+  {
+    "id": "c9",
+    "productId": "p2",
+    "source": "detail",
+    "rating": 5,
+    "text": "买给老公的父亲节礼物，他平时上下班开车经常脚酸，穿了说很轻很有支撑感，准备再买一双自己穿。",
+    "date": "2026-05-01"
+  },
+  {
+    "id": "c10",
+    "productId": "p2",
+    "source": "qna",
+    "rating": null,
+    "text": "可以日常跑步5公里吗？还是只适合通勤？",
+    "date": "2026-03-25"
+  },
+  {
+    "id": "c11",
+    "productId": "p2",
+    "source": "live",
+    "rating": 5,
+    "text": "直播间专属价比线下店便宜200，主播说限时2小时，赶紧下单了灰白配色，618凑单划算！",
+    "date": "2026-05-08"
+  },
+  {
+    "id": "c12",
+    "productId": "p2",
+    "source": "xhs",
+    "rating": null,
+    "text": "通勤OOTD｜Nike Air Max 270穿搭三件套 🎯 配阔腿裤显瘦、配工装裤利落、配运动套装周末出门很chill，回头率超高。",
+    "date": "2026-04-15"
+  },
+
+  {
+    "id": "c13",
+    "productId": "p3",
+    "source": "detail",
+    "rating": 5,
+    "text": "给爸妈买的，吃了三个月体检胆固醇降下来了，腥味不重早晚饭后各一粒，胶囊大小适中老人也好吞。",
+    "date": "2026-03-05"
+  },
+  {
+    "id": "c14",
+    "productId": "p3",
+    "source": "detail",
+    "rating": 4,
+    "text": "自己上班族久坐买来补充Omega-3，包装密封性好不会有腥味，吃了一个月感觉精力比以前好。",
+    "date": "2026-04-12"
+  },
+  {
+    "id": "c15",
+    "productId": "p3",
+    "source": "detail",
+    "rating": 5,
+    "text": "澳洲药店同款，认准Swisse黄盖标志，孝心首选送长辈最有面子，年货节囤了三瓶比单买便宜。",
+    "date": "2026-02-08"
+  },
+  {
+    "id": "c16",
+    "productId": "p3",
+    "source": "qna",
+    "rating": null,
+    "text": "高血压老人能吃吗？和降压药会冲突吗？",
+    "date": "2026-03-20"
+  },
+  {
+    "id": "c17",
+    "productId": "p3",
+    "source": "live",
+    "rating": 5,
+    "text": "买二送一加赠维C片，主播现场拆封看胶囊颗粒，孝亲节给爸妈囤齐了，正品溯源码可查放心。",
+    "date": "2026-04-25"
+  },
+  {
+    "id": "c18",
+    "productId": "p3",
+    "source": "xhs",
+    "rating": null,
+    "text": "30岁打工人养生清单 💊 鱼油+维D+叶黄素，三件套配齐，给身体一点点回报，长期主义最重要。",
+    "date": "2026-03-30"
+  },
+
+  {
+    "id": "c19",
+    "productId": "p4",
+    "source": "detail",
+    "rating": 5,
+    "text": "夏天穿太舒服了，腋下完全无痕，上班穿衬衫也看不出来内衣痕迹，洗了五次不变形不缩水。",
+    "date": "2026-04-20"
+  },
+  {
+    "id": "c20",
+    "productId": "p4",
+    "source": "detail",
+    "rating": 5,
+    "text": "175cm偏瘦买L码合适，下摆松紧度刚好不卷边，全棉触感亲肤敏感肌也不痒，回购第三次。",
+    "date": "2026-03-12"
+  },
+  {
+    "id": "c21",
+    "productId": "p4",
+    "source": "detail",
+    "rating": 4,
+    "text": "颜色选了藏青色配西装裤显瘦，料子很透气夏天通勤一天也不闷，洗后稍微缩了一点点但不影响。",
+    "date": "2026-05-02"
+  },
+  {
+    "id": "c22",
+    "productId": "p4",
+    "source": "qna",
+    "rating": null,
+    "text": "180cm 75kg平时穿XL，买L会不会太紧？",
+    "date": "2026-04-08"
+  },
+  {
+    "id": "c23",
+    "productId": "p4",
+    "source": "live",
+    "rating": 5,
+    "text": "情侣装套装价四件69太香了，男女款各两件，夏季换洗刚好，主播现场试穿很显瘦，下单送同款袜子。",
+    "date": "2026-04-18"
+  },
+  {
+    "id": "c24",
+    "productId": "p4",
+    "source": "xhs",
+    "rating": null,
+    "text": "夏日通勤极简衣橱 👕 蕉内圆领+优衣库阔腿裤+小白鞋，五分钟出门一周不重样，性价比男孩必收。",
+    "date": "2026-05-10"
+  },
+
+  {
+    "id": "c25",
+    "productId": "p5",
+    "source": "detail",
+    "rating": 5,
+    "text": "早八必备！冷水即溶不结块，办公室抽屉常备一盒，下午困了泡一颗瞬间清醒，比外卖咖啡省钱多了。",
+    "date": "2026-03-10"
+  },
+  {
+    "id": "c26",
+    "productId": "p5",
+    "source": "detail",
+    "rating": 4,
+    "text": "口感丰富不同号数有不同风味，3号最日常6号偏果香，包装设计治愈系摆办公桌上同事都来问。",
+    "date": "2026-04-05"
+  },
+  {
+    "id": "c27",
+    "productId": "p5",
+    "source": "detail",
+    "rating": 5,
+    "text": "出差党最爱，行李箱塞十几颗占地小不怕碎，酒店冷水也能冲，提神醒脑比酒店速溶强太多。",
+    "date": "2026-04-22"
+  },
+  {
+    "id": "c28",
+    "productId": "p5",
+    "source": "qna",
+    "rating": null,
+    "text": "孕妇可以喝吗？一颗咖啡因含量大约多少毫克？",
+    "date": "2026-03-28"
+  },
+  {
+    "id": "c29",
+    "productId": "p5",
+    "source": "live",
+    "rating": 5,
+    "text": "直播限定樱花季礼盒太美了！24颗装送马克杯+冷萃壶，送闺蜜送同事都拿得出手，下单立减50。",
+    "date": "2026-03-25"
+  },
+  {
+    "id": "c30",
+    "productId": "p5",
+    "source": "xhs",
+    "rating": null,
+    "text": "打工人续命指南 ☕ 三顿半6号配燕麦奶=自制丝绒拿铁，5秒搞定还比星巴克好喝，工位幸福感MAX。",
+    "date": "2026-04-12"
+  },
+
+  {
+    "id": "c31",
+    "productId": "p6",
+    "source": "detail",
+    "rating": 5,
+    "text": "Tandem OLED屏幕真的离谱，看iPad画面像看打印照片，配Apple Pencil画画手感太丝滑了。",
+    "date": "2026-03-08"
+  },
+  {
+    "id": "c32",
+    "productId": "p6",
+    "source": "detail",
+    "rating": 5,
+    "text": "M4芯片跑Procreate图层200+毫无压力，对比上一代M2快了一倍，散热也比预期好。",
+    "date": "2026-04-15"
+  },
+  {
+    "id": "c33",
+    "productId": "p6",
+    "source": "detail",
+    "rating": 4,
+    "text": "13寸轻了很多单手拿也不累，续航看视频能撑10小时，就是配件价格劝退妙控键盘要再买。",
+    "date": "2026-05-01"
+  },
+  {
+    "id": "c34",
+    "productId": "p6",
+    "source": "qna",
+    "rating": null,
+    "text": "学生党买教育优惠版有什么区别？能用iPadOS最新版吗？",
+    "date": "2026-04-02"
+  },
+  {
+    "id": "c35",
+    "productId": "p6",
+    "source": "live",
+    "rating": 5,
+    "text": "教育优惠+12期免息+赠AirPods，开学季入手价格直降1500，主播现场演示画画+办公，生产力工具入手不亏。",
+    "date": "2026-04-28"
+  },
+  {
+    "id": "c36",
+    "productId": "p6",
+    "source": "xhs",
+    "rating": null,
+    "text": "建筑系研三人iPad Pro M4使用一个月体验 🎨 SketchUp+Procreate+Notability三件套，告别背重笔记本时代。",
+    "date": "2026-05-05"
+  }
+]
