@@ -1,0 +1,38 @@
+[
+  {
+    "id": "p1",
+    "name": "雅诗兰黛小棕瓶精华液",
+    "thumb": "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=240&h=240&fit=crop",
+    "cat": "护肤"
+  },
+  {
+    "id": "p2",
+    "name": "Nike Air Max 270",
+    "thumb": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=240&h=240&fit=crop",
+    "cat": "跑鞋"
+  },
+  {
+    "id": "p3",
+    "name": "Swisse 深海鱼油胶囊",
+    "thumb": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=240&h=240&fit=crop",
+    "cat": "保健"
+  },
+  {
+    "id": "p4",
+    "name": "蕉内圆领内衣",
+    "thumb": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&h=240&fit=crop",
+    "cat": "服装"
+  },
+  {
+    "id": "p5",
+    "name": "三顿半超即溶咖啡",
+    "thumb": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=240&h=240&fit=crop",
+    "cat": "食品饮料"
+  },
+  {
+    "id": "p6",
+    "name": "Apple iPad Pro M4",
+    "thumb": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&h=240&fit=crop",
+    "cat": "数码"
+  }
+]

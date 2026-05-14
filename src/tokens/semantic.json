@@ -1,0 +1,34 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": {
+    "primary": { "$value": "{color.purple.50}", "$type": "color" },
+    "primary.deep": { "$value": "{color.purple.60}", "$type": "color" }
+  },
+  "status": {
+    "ai": { "$value": "{color.purple.50}", "$type": "color" },
+    "high-potential": { "$value": "{color.gold.50}", "$type": "color" },
+    "generating": { "$value": "{color.gold.50}", "$type": "color" },
+    "completed": { "$value": "{color.green.50}", "$type": "color" },
+    "warning": { "$value": "{color.orange.50}", "$type": "color" }
+  },
+  "surface": {
+    "page": { "$value": "{color.bg.0}", "$type": "color" },
+    "modal": { "$value": "{color.bg.10}", "$type": "color" },
+    "card": { "$value": "rgba(255,255,255,0.015)", "$type": "color" },
+    "elevated": { "$value": "rgba(255,255,255,0.02)", "$type": "color" }
+  },
+  "border": {
+    "default": { "$value": "rgba(255,255,255,0.04)", "$type": "color" },
+    "active": { "$value": "rgba(167,139,250,0.25)", "$type": "color" },
+    "subtle": { "$value": "rgba(255,255,255,0.015)", "$type": "color" }
+  },
+  "text": {
+    "primary": { "$value": "{color.fg.100}", "$type": "color" },
+    "secondary": { "$value": "{color.fg.80}", "$type": "color" },
+    "tertiary": { "$value": "{color.fg.60}", "$type": "color" },
+    "disabled": { "$value": "{color.fg.40}", "$type": "color" },
+    "brand": { "$value": "{color.purple.50}", "$type": "color" },
+    "ai": { "$value": "{color.purple.50}", "$type": "color" },
+    "success": { "$value": "{color.green.50}", "$type": "color" }
+  }
+}

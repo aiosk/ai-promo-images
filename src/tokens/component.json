@@ -1,0 +1,18 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "button": {
+    "cta": {
+      "radius": { "$value": "{radius.2xl}", "$type": "dimension" },
+      "text": { "$value": "#ffffff", "$type": "color" }
+    }
+  },
+  "check": {
+    "size": { "$value": "16px", "$type": "dimension" },
+    "border.unchecked": { "$value": "{color.fg.40}", "$type": "color" },
+    "bg.checked": { "$value": "{brand.primary}", "$type": "color" }
+  },
+  "tag": {
+    "radius": { "$value": "{radius.md}", "$type": "dimension" },
+    "font.size": { "$value": "{fontSize.9}", "$type": "dimension" }
+  }
+}

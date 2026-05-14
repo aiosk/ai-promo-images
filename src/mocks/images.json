@@ -1,0 +1,32 @@
+[
+  {
+    "id": "r1",
+    "src": "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=600&fit=crop",
+    "label": "方案A"
+  },
+  {
+    "id": "r2",
+    "src": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop",
+    "label": "方案B"
+  },
+  {
+    "id": "r3",
+    "src": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=600&fit=crop",
+    "label": "方案C"
+  },
+  {
+    "id": "r4",
+    "src": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop",
+    "label": "方案D"
+  },
+  {
+    "id": "r5",
+    "src": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=600&fit=crop",
+    "label": "方案E"
+  },
+  {
+    "id": "r6",
+    "src": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=600&fit=crop",
+    "label": "方案F"
+  }
+]

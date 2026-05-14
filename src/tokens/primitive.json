@@ -1,0 +1,64 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "purple": {
+      "30": { "$value": "rgba(167,139,250,0.15)", "$type": "color" },
+      "40": { "$value": "rgba(167,139,250,0.06)", "$type": "color" },
+      "50": { "$value": "#a78bfa", "$type": "color" },
+      "60": { "$value": "#7c3aed", "$type": "color" }
+    },
+    "gold": {
+      "50": { "$value": "#d4af37", "$type": "color" },
+      "60": { "$value": "#b45309", "$type": "color" }
+    },
+    "green": {
+      "40": { "$value": "#a7f3d0", "$type": "color" },
+      "50": { "$value": "#10b981", "$type": "color" },
+      "60": { "$value": "#059669", "$type": "color" }
+    },
+    "blue": {
+      "50": { "$value": "#6366f1", "$type": "color" }
+    },
+    "orange": {
+      "50": { "$value": "#f59e0b", "$type": "color" }
+    },
+    "fg": {
+      "20": { "$value": "#3a3f54", "$type": "color" },
+      "40": { "$value": "#555d78", "$type": "color" },
+      "60": { "$value": "#8890a8", "$type": "color" },
+      "80": { "$value": "#c4c8d8", "$type": "color" },
+      "100": { "$value": "#eef0f6", "$type": "color" }
+    },
+    "bg": {
+      "0": { "$value": "#0a0c1a", "$type": "color" },
+      "10": { "$value": "#0e101e", "$type": "color" },
+      "20": { "$value": "#141629", "$type": "color" }
+    }
+  },
+  "fontSize": {
+    "7": { "$value": "7px", "$type": "dimension" },
+    "8": { "$value": "8px", "$type": "dimension" },
+    "9": { "$value": "9px", "$type": "dimension" },
+    "10": { "$value": "10px", "$type": "dimension" },
+    "11": { "$value": "11px", "$type": "dimension" },
+    "12": { "$value": "12px", "$type": "dimension" },
+    "13": { "$value": "13px", "$type": "dimension" },
+    "14": { "$value": "14px", "$type": "dimension" },
+    "20": { "$value": "20px", "$type": "dimension" },
+    "22": { "$value": "22px", "$type": "dimension" },
+    "28": { "$value": "28px", "$type": "dimension" }
+  },
+  "radius": {
+    "sm": { "$value": "4px", "$type": "dimension" },
+    "md": { "$value": "6px", "$type": "dimension" },
+    "lg": { "$value": "8px", "$type": "dimension" },
+    "xl": { "$value": "12px", "$type": "dimension" },
+    "2xl": { "$value": "16px", "$type": "dimension" },
+    "full": { "$value": "9999px", "$type": "dimension" }
+  },
+  "duration": {
+    "fast": { "$value": "180ms", "$type": "duration" },
+    "normal": { "$value": "200ms", "$type": "duration" },
+    "slow": { "$value": "500ms", "$type": "duration" }
+  }
+}
