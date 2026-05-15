@@ -3,6 +3,15 @@
   "functions": {
     "api/agents/pipeline.ts": {
       "maxDuration": 60
+    },
+    "api/agents/insight-persona.ts": {
+      "maxDuration": 60
+    },
+    "api/agents/insight-scene.ts": {
+      "maxDuration": 60
+    },
+    "api/agents/validation-score.ts": {
+      "maxDuration": 60
     }
   }
 }

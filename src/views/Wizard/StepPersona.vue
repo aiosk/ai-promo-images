@@ -5,6 +5,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useWizardStore } from '@/stores/wizard'
+import { useInsightPersona } from '@/composables/useInsightPersona'
 import ModalShell from '@/components/templates/ModalShell.vue'
 import StepBar from '@/components/molecules/StepBar.vue'
 import BottomBar from '@/components/organisms/BottomBar.vue'
@@ -22,6 +23,31 @@ const proPersonas = personasData.pro as ProPersona[]
 const allScenes = (scenesData as { subs: SceneSub[] }[]).flatMap((g) => g.subs)
 
 const expandedKey = ref<string | null>('urban_f')
+
+// W7+ AI 创意洞察·人群 (B4.1)
+const insight = useInsightPersona()
+const insightText = ref('')
+
+// 合并 custom (AI 生成) + 默认 Mock, custom 在前
+const allProPersonas = computed<ProPersona[]>(() => [
+  ...wizard.customPersonas,
+  ...proPersonas,
+])
+
+async function handleSubmitInsight(): Promise<void> {
+  const desc = insightText.value.trim()
+  if (!desc || !wizard.selectedProduct) return
+  const persona = await insight.generate({
+    productName: wizard.selectedProduct.name,
+    productCategory: wizard.selectedProduct.cat,
+    description: desc,
+  })
+  if (persona) {
+    wizard.addCustomPersona(persona)
+    expandedKey.value = persona.k
+    insightText.value = ''
+  }
+}
 
 onMounted(() => {
   if (!wizard.selectedProduct) router.replace('/wizard/input')
@@ -103,7 +129,7 @@ function toggleExpand(k: string) {
         </div>
         <div class="space-y-1.5">
           <PersonaProCard
-            v-for="p in proPersonas"
+            v-for="p in allProPersonas"
             :key="p.k"
             :persona="p"
             :checked="wizard.selectedProPersonas.includes(p.k)"
@@ -114,13 +140,49 @@ function toggleExpand(k: string) {
         </div>
       </div>
 
-      <!-- AI 创意洞察占位 (W7+) -->
+      <!-- AI 创意洞察 · 人群 (W7+ B4.1, 已接入 A6 Agent) -->
       <div
         class="rounded-xl border-2 border-dashed border-purple-30 bg-purple-40 p-3"
       >
-        <p class="mb-1.5 text-9 font-bold text-brand-primary">💡 人群创意洞察</p>
-        <p class="text-8 text-fg-40">
-          POC W7+ 实现: 描述你想探索的人群洞察 → AI 生成该人群的画像和心智素材策略
+        <p class="mb-2 text-9 font-bold text-brand-primary">💡 人群创意洞察</p>
+        <div class="flex gap-2">
+          <textarea
+            v-model="insightText"
+            :disabled="insight.state.value === 'calling'"
+            placeholder="描述你想探索的人群洞察…&#10;例: 35+ 关注抗老的高消费女性"
+            rows="2"
+            class="flex-1 resize-none rounded-lg border border-white/[0.07] bg-white/[0.02] px-2 py-1.5 text-9 text-fg-100 placeholder:text-fg-40 focus:border-purple-30 focus:outline-none disabled:opacity-50"
+          />
+          <button
+            class="self-end rounded-lg bg-gradient-cta px-3 py-1.5 text-9 font-bold text-white transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:scale-100"
+            :disabled="
+              !insightText.trim() ||
+              insight.state.value === 'calling' ||
+              !wizard.selectedProduct
+            "
+            @click="handleSubmitInsight"
+          >
+            {{ insight.state.value === 'calling' ? '⟳ 生成中…' : '提交' }}
+          </button>
+        </div>
+        <p
+          v-if="insight.state.value === 'failed'"
+          class="mt-1.5 text-8 text-status-warning"
+        >
+          ⚠️ {{ insight.error.value }}
+          <span v-if="insight.traceId.value" class="text-fg-40">
+            (trace {{ insight.traceId.value.slice(0, 8) }})
+          </span>
+        </p>
+        <p
+          v-else-if="insight.state.value === 'success'"
+          class="mt-1.5 text-8 text-status-completed"
+        >
+          ✅ 已生成新人群 · trace
+          {{ insight.traceId.value?.slice(0, 8) }}
+        </p>
+        <p v-else class="mt-1.5 text-7 text-fg-40">
+          提交后 AI 会生成新的 TA 细分人群 (画像 6 维 + 心智策略 5 维)
         </p>
       </div>
     </div>

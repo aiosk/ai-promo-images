@@ -3,7 +3,7 @@
  * 结构化日志 + PII sanitize, 供 pipeline 注入每个 Agent 调用
  */
 
-import type { TraceEntry, TraceStep, TraceStatus } from '../../src/types/trace'
+import type { TraceEntry, TraceStep, TraceStatus } from '../../src/types/trace.js'
 
 const PII_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = [
   [/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[email]'],

@@ -3,8 +3,8 @@
  * 场景 + 品牌调性 → 营销策略要点 (每场景 4-6 条)
  */
 
-import type { A3Input, A3Output, Strategy } from '../../src/types/api'
-import { runAgent, type AgentResult } from '../_lib/runAgent'
+import type { A3Input, A3Output, Strategy } from '../../src/types/api.js'
+import { runAgent, type AgentResult } from '../_lib/runAgent.js'
 
 const SYSTEM_PROMPT = `你是电商推广图的"营销策略 Agent"，把场景洞察转译为可执行的素材策略要点。
 

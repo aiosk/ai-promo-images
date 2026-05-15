@@ -8,11 +8,15 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useWizardStore } from '@/stores/wizard'
 import { useTasksStore } from '@/stores/tasks'
+import { usePipeline } from '@/composables/usePipeline'
 import ModalShell from '@/components/templates/ModalShell.vue'
+import PhaseCard from '@/components/organisms/PhaseCard.vue'
 import personasData from '@/mocks/personas.json'
 import scenesData from '@/mocks/scenes.json'
 import genData from '@/mocks/genPhases.json'
+import vocData from '@/mocks/voc.json'
 import type { ProPersona, BasePersona, SceneSub } from '@/types/domain'
+import type { VocComment } from '@/types/api'
 
 const router = useRouter()
 const wizard = useWizardStore()
@@ -55,6 +59,9 @@ const isFinale = ref(false)
 const fade = ref(false)
 let timer: number | null = null
 let tasksCreated = false
+
+// W4 收口: 真实 Pipeline 调用 (并行 UI 动画, 不阻塞流程)
+const pipeline = usePipeline()
 
 const currentPhase = computed(() => phases[phaseIdx.value] ?? phases[0])
 const currentStyle = computed(() => PHASE_STYLE[currentPhase.value.key])
@@ -123,12 +130,36 @@ function tick() {
   }, 200)
 }
 
+function startPipelineCall() {
+  if (!wizard.selectedProduct) return
+  const productId = wizard.selectedProduct.id
+  const allComments = vocData as VocComment[]
+  const comments = allComments.filter((c) => c.productId === productId)
+  if (comments.length === 0) {
+    // eslint-disable-next-line no-console
+    console.warn('[pipeline] 未找到商品评论 mock, 跳过 pipeline 调用', productId)
+    return
+  }
+  // 不 await: pipeline 并行后端进行, UI 动画继续走
+  void pipeline.start({
+    productId,
+    productName: wizard.selectedProduct.name,
+    productCategory: wizard.selectedProduct.cat,
+    channel: wizard.selectedChannel,
+    basePersonas: wizard.selectedBasePersonas,
+    proPersonas: wizard.selectedProPersonas,
+    scenes: wizard.selectedScenes,
+    comments,
+  })
+}
+
 onMounted(() => {
   if (!wizard.selectedProduct) {
     router.replace('/wizard/input')
     return
   }
   timer = window.setInterval(tick, 800)
+  startPipelineCall()
 })
 
 onUnmounted(() => {
@@ -146,11 +177,42 @@ onUnmounted(() => {
     >
       <div class="mb-4 animate-pulse text-4xl">✨</div>
       <p class="mb-2 text-20 font-black text-fg-100">创意生成中</p>
-      <p class="mb-6 text-10 text-fg-60">{{ taskCount }} 个任务正在并行处理…</p>
+      <p class="mb-4 text-10 text-fg-60">{{ taskCount }} 个任务正在并行处理…</p>
       <div class="h-2 w-48 overflow-hidden rounded-full bg-white/[0.06]">
         <div class="h-full w-full rounded-full bg-gradient-shimmer" />
       </div>
       <span class="mt-2 text-9 text-fg-60">100% · 即将跳转任务列表</span>
+
+      <!-- W4 收口: 真实 Pipeline 状态 -->
+      <div
+        class="mt-5 max-w-sm rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-9"
+      >
+        <span
+          v-if="pipeline.state.value === 'calling'"
+          class="text-status-generating"
+        >
+          ⏳ Pipeline 调用中 · 后台 Agent 链路推进
+        </span>
+        <span
+          v-else-if="pipeline.state.value === 'success'"
+          class="text-status-completed"
+        >
+          ✅ Pipeline 成功 · trace
+          <code class="font-mono">{{ pipeline.traceId.value?.slice(0, 8) }}</code>
+          · {{ pipeline.result.value?.sceneTags.length }} 场景标签
+        </span>
+        <span
+          v-else-if="pipeline.state.value === 'failed'"
+          class="text-status-warning"
+        >
+          ⚠️ Pipeline{{
+            pipeline.failedStep.value ? ' ' + pipeline.failedStep.value : ''
+          }}
+          失败 ·
+          <code class="font-mono text-fg-60">{{ pipeline.error.value }}</code>
+        </span>
+        <span v-else class="text-fg-40">Pipeline 待启动</span>
+      </div>
     </div>
 
     <template v-else>
@@ -179,120 +241,16 @@ onUnmounted(() => {
         </template>
       </div>
 
-      <!-- Phase 卡片 -->
-      <div class="flex flex-1 items-center justify-center px-6">
-        <div
-          class="w-full max-w-md transition-all duration-200"
-          :class="fade ? 'scale-95 opacity-0' : 'scale-100 opacity-100'"
-        >
-          <div
-            class="rounded-xl border p-5"
-            :class="[currentStyle.borderClass, currentStyle.bgClass]"
-          >
-            <div class="mb-4 flex items-center gap-3">
-              <div
-                class="flex h-8 w-8 items-center justify-center rounded-lg"
-                :style="{ background: currentStyle.ring + '33' }"
-              >
-                <span class="text-base">{{ currentPhase.icon }}</span>
-              </div>
-              <span class="text-13 font-bold text-fg-100">
-                {{ currentPhase.title }}
-              </span>
-              <span
-                class="ml-auto animate-pulse rounded-full px-2 py-0.5 text-8"
-                :class="[currentStyle.bgClass, currentStyle.textClass]"
-              >
-                进行中
-              </span>
-            </div>
-
-            <div
-              v-if="currentPhase.key === 'attr' && lineIdx >= 2"
-              class="mb-4 rounded-lg border-l-2 border-status-completed bg-status-completed/[0.05] px-3 py-2.5 text-9 italic leading-relaxed"
-              style="color: #a7f3d0"
-            >
-              "{{ genData.narrative }}"
-            </div>
-
-            <div class="space-y-2.5">
-              <div
-                v-for="(item, ii) in currentPhase.items"
-                :key="ii"
-                class="flex items-center gap-3 transition-all duration-500"
-                :style="{ opacity: ii > lineIdx ? 0.2 : 1 }"
-              >
-                <div
-                  class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
-                  :style="{
-                    background:
-                      ii < lineIdx
-                        ? currentStyle.ring + '40'
-                        : ii === lineIdx
-                          ? currentStyle.ring + '20'
-                          : 'rgba(255,255,255,0.03)',
-                    border:
-                      ii === lineIdx ? '2px solid ' + currentStyle.ring : 'none',
-                  }"
-                >
-                  <svg
-                    v-if="ii < lineIdx"
-                    width="10"
-                    height="10"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    :stroke="currentStyle.ring"
-                    stroke-width="4"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  <div
-                    v-else-if="ii === lineIdx"
-                    class="h-2 w-2 animate-pulse rounded-full"
-                    :style="{ background: currentStyle.ring }"
-                  />
-                </div>
-                <div class="flex-1">
-                  <p
-                    class="text-10 font-semibold"
-                    :class="ii <= lineIdx ? 'text-fg-100' : 'text-fg-40'"
-                  >
-                    {{ item.text }}
-                  </p>
-                  <p
-                    class="text-8"
-                    :class="ii <= lineIdx ? 'text-fg-60' : 'text-fg-20'"
-                  >
-                    {{ item.meta }}
-                  </p>
-                </div>
-                <span
-                  v-if="item.boost && ii <= lineIdx"
-                  class="rounded bg-status-completed/[0.1] px-2 py-0.5 text-10 font-black text-status-completed"
-                >
-                  {{ item.boost }}
-                </span>
-              </div>
-            </div>
-
-            <div
-              v-if="currentPhase.key === 'attr' && lineIdx >= 3"
-              class="mt-3 flex flex-wrap gap-1.5 border-t border-white/[0.04] pt-3"
-            >
-              <span
-                v-for="t in genData.attrTags"
-                :key="t.l"
-                class="rounded-full bg-status-completed/[0.08] px-2 py-0.5 text-8 text-status-completed"
-              >
-                {{ t.l }} {{ t.v }}
-              </span>
-              <span class="ml-auto text-9 font-black text-status-completed">
-                综合CTR↑ {{ genData.totalBoost }}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- Phase 卡片 (抽至 PhaseCard organism, CLAUDE.md M5.2) -->
+      <PhaseCard
+        :phase="currentPhase"
+        :style-config="currentStyle"
+        :line-idx="lineIdx"
+        :fade="fade"
+        :narrative="genData.narrative"
+        :attr-tags="genData.attrTags"
+        :total-boost="genData.totalBoost"
+      />
 
       <div class="flex-shrink-0 border-t border-white/5 px-5 py-3">
         <div class="h-1.5 overflow-hidden rounded-full bg-white/[0.04]">

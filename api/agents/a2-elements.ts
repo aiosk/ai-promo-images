@@ -3,8 +3,8 @@
  * 场景 → 视觉元素 chips (每场景 6-10 个, 可喂 Stable Diffusion / Flux)
  */
 
-import type { A2Input, A2Output, VisualElement } from '../../src/types/api'
-import { runAgent, type AgentResult } from '../_lib/runAgent'
+import type { A2Input, A2Output, VisualElement } from '../../src/types/api.js'
+import { runAgent, type AgentResult } from '../_lib/runAgent.js'
 
 const SYSTEM_PROMPT = `你是电商推广图设计的"视觉元素 Agent"，根据场景标签推断每个场景对应的视觉构成元素。
 

@@ -3,8 +3,8 @@
  * 策略 + 视觉元素 → AI 生图 prompt + negativePrompt
  */
 
-import type { A4Input, A4Output, GeneratedPrompt } from '../../src/types/api'
-import { runAgent, type AgentResult } from '../_lib/runAgent'
+import type { A4Input, A4Output, GeneratedPrompt } from '../../src/types/api.js'
+import { runAgent, type AgentResult } from '../_lib/runAgent.js'
 
 const SYSTEM_PROMPT = `你是电商推广图的"AI 绘图 Prompt Agent"，把场景策略和视觉元素合成为可直接生图的完整 prompt。
 

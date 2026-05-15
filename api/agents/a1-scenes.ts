@@ -3,8 +3,8 @@
  * 评论 → 场景标签 (3-5 个, 每个含 key/label/rationale)
  */
 
-import type { A1Input, A1Output, SceneTag } from '../../src/types/api'
-import { runAgent, type AgentResult } from '../_lib/runAgent'
+import type { A1Input, A1Output, SceneTag } from '../../src/types/api.js'
+import { runAgent, type AgentResult } from '../_lib/runAgent.js'
 
 const SYSTEM_PROMPT = `你是电商推广图设计的"场景洞察 Agent"，专长从消费者评论中提炼能驱动广告创意的具体场景。
 

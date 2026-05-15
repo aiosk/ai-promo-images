@@ -52,6 +52,13 @@ function selectProduct(p: Product) {
   searchQ.value = ''
 }
 
+function handleSearchBlur() {
+  // 延迟关闭让 mousedown 选中先触发 (200ms)
+  window.setTimeout(() => {
+    searchOpen.value = false
+  }, 200)
+}
+
 function close() {
   router.push('/')
 }
@@ -107,7 +114,7 @@ function navigateStep(step: WizardStep) {
                 placeholder="🔍 搜索商品…"
                 class="w-full rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 py-2.5 text-11 text-fg-100 focus:border-purple-30 focus:outline-none"
                 @focus="searchOpen = true"
-                @blur="setTimeout(() => (searchOpen = false), 200)"
+                @blur="handleSearchBlur"
               />
               <div
                 v-if="searchOpen"

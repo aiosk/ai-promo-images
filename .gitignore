@@ -1,7 +1,9 @@
 node_modules
 dist
 dist-ssr
+server-dist
 *.local
+.env.deploy
 
 # Editor
 .vscode/*
@@ -14,10 +16,11 @@ dist-ssr
 *.sw?
 .DS_Store
 
-# Env
+# Env (含中文/下划线后缀的备份也封堵)
 .env
-.env.local
+.env.local*
 .env.*.local
+.env.*
 
 # Build/Cache
 .vite/
@@ -31,3 +34,4 @@ test-results/
 # Logs
 *.log
 npm-debug.log*
+.vercel

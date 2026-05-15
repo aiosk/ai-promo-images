@@ -4,8 +4,8 @@
  * 温度 0.0 (M7.5: 合规用 0)
  */
 
-import type { A5Input, A5Output, ComplianceResult } from '../../src/types/api'
-import { runAgent, type AgentResult } from '../_lib/runAgent'
+import type { A5Input, A5Output, ComplianceResult } from '../../src/types/api.js'
+import { runAgent, type AgentResult } from '../_lib/runAgent.js'
 
 const SYSTEM_PROMPT = `你是电商推广图的"合规审核 Agent" (CLAUDE.md M9.2 必经)，针对 AI 绘图 prompt 做事前合规审核。
 

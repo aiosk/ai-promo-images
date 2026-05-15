@@ -3,9 +3,9 @@
  * 守 CLAUDE.md M7.2 (trace + 重试 + 超时), M7.4 (PII), M9.2 (合规)
  */
 
-import { callDeepSeekJSON, type ChatMessage, type CallOpts } from '../agents/_client'
-import { createTraceEntry, logTrace } from './trace'
-import type { TraceEntry, TraceStep } from '../../src/types/trace'
+import { callDeepSeekJSON, type ChatMessage, type CallOpts } from '../agents/_client.js'
+import { createTraceEntry, logTrace } from './trace.js'
+import type { TraceEntry, TraceStep } from '../../src/types/trace.js'
 
 export interface AgentDef<TIn, TOut> {
   step: TraceStep

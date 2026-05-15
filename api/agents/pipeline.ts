@@ -5,19 +5,19 @@
  */
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { generateTraceId } from '../_lib/nanoid'
-import { AgentError } from '../_lib/runAgent'
+import { generateTraceId } from '../_lib/nanoid.js'
+import { AgentError } from '../_lib/runAgent.js'
 import type {
   PipelineInput,
   PipelineOutput,
   PipelineError,
-} from '../../src/types/api'
-import type { TraceEntry } from '../../src/types/trace'
-import { runA1 } from './a1-scenes'
-import { runA2 } from './a2-elements'
-import { runA3 } from './a3-strategy'
-import { runA4 } from './a4-prompt'
-import { runA5 } from './a5-compliance'
+} from '../../src/types/api.js'
+import type { TraceEntry } from '../../src/types/trace.js'
+import { runA1 } from './a1-scenes.js'
+import { runA2 } from './a2-elements.js'
+import { runA3 } from './a3-strategy.js'
+import { runA4 } from './a4-prompt.js'
+import { runA5 } from './a5-compliance.js'
 
 export async function runPipeline(input: PipelineInput): Promise<PipelineOutput> {
   const traceId = input.traceId ?? generateTraceId()

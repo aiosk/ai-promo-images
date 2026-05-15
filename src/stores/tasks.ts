@@ -123,11 +123,31 @@ export const useTasksStore = defineStore('tasks', () => {
     return newTasks
   }
 
+  /**
+   * 追加新结果到指定任务 (B4.8 重新生成)
+   * POC: src 用随机 MOCK_IMAGES, label 自动按字母序递增
+   */
+  function appendResultToTask(taskId: string): TaskImage | null {
+    const task = tasks.value.find((t) => t.id === taskId)
+    if (!task) return null
+    const nextLabel = `方案${String.fromCharCode(65 + task.results.length)}`
+    const src = MOCK_IMAGES[Math.floor(Math.random() * MOCK_IMAGES.length)]
+    const newImage: TaskImage = {
+      id: `regen-${Date.now()}`,
+      src,
+      label: nextLabel,
+    }
+    task.results.push(newImage)
+    persist(tasks.value)
+    return newImage
+  }
+
   return {
     tasks,
     generating,
     completed,
     getTask,
     createTasks,
+    appendResultToTask,
   }
 })

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
-import type { Product, WizardStep } from '@/types/domain'
+import type { Product, WizardStep, ProPersona, SceneSub } from '@/types/domain'
 
 const STORAGE_KEY = 'wizard-state-v1'
 
@@ -10,6 +10,8 @@ interface PersistedState {
   selectedBasePersonas: string[]
   selectedProPersonas: string[]
   selectedScenes: string[]
+  customPersonas: ProPersona[]
+  customScenes: SceneSub[]
 }
 
 function loadPersisted(): Partial<PersistedState> {
@@ -45,6 +47,12 @@ export const useWizardStore = defineStore('wizard', () => {
   // Step 3: 场景
   const selectedScenes = ref<string[]>(initial.selectedScenes ?? ['s1'])
 
+  // W7+ AI 创意洞察生成的自定义人群 (B4.1)
+  const customPersonas = ref<ProPersona[]>(initial.customPersonas ?? [])
+
+  // W7+ AI 创意洞察生成的自定义场景 (B4.2)
+  const customScenes = ref<SceneSub[]>(initial.customScenes ?? [])
+
   // 持久化: watch 所有状态变化 → sessionStorage
   watch(
     [
@@ -53,6 +61,8 @@ export const useWizardStore = defineStore('wizard', () => {
       selectedBasePersonas,
       selectedProPersonas,
       selectedScenes,
+      customPersonas,
+      customScenes,
     ],
     () => {
       try {
@@ -64,6 +74,8 @@ export const useWizardStore = defineStore('wizard', () => {
             selectedBasePersonas: selectedBasePersonas.value,
             selectedProPersonas: selectedProPersonas.value,
             selectedScenes: selectedScenes.value,
+            customPersonas: customPersonas.value,
+            customScenes: customScenes.value,
           }),
         )
       } catch {
@@ -124,7 +136,25 @@ export const useWizardStore = defineStore('wizard', () => {
     selectedBasePersonas.value = ['bp2']
     selectedProPersonas.value = ['urban_f']
     selectedScenes.value = ['s1']
+    customPersonas.value = []
+    customScenes.value = []
     sessionStorage.removeItem(STORAGE_KEY)
+  }
+
+  function addCustomPersona(p: ProPersona): void {
+    if (customPersonas.value.some((x) => x.k === p.k)) return
+    customPersonas.value.unshift(p)
+    if (!selectedProPersonas.value.includes(p.k)) {
+      selectedProPersonas.value.push(p.k)
+    }
+  }
+
+  function addCustomScene(s: SceneSub): void {
+    if (customScenes.value.some((x) => x.k === s.k)) return
+    customScenes.value.unshift(s)
+    if (!selectedScenes.value.includes(s.k)) {
+      selectedScenes.value.push(s.k)
+    }
   }
 
   function currentStep(): WizardStep {
@@ -139,6 +169,8 @@ export const useWizardStore = defineStore('wizard', () => {
     selectedBasePersonas,
     selectedProPersonas,
     selectedScenes,
+    customPersonas,
+    customScenes,
     canProceedToPersona,
     canProceedToScene,
     canGenerate,
@@ -149,6 +181,8 @@ export const useWizardStore = defineStore('wizard', () => {
     toggleBasePersona,
     toggleProPersona,
     toggleScene,
+    addCustomPersona,
+    addCustomScene,
     reset,
     currentStep,
   }
